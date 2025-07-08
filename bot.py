@@ -102,9 +102,9 @@ def send_log_html(message):
 def start_sales_funnel(user_id, username=None):
     def task():
         send_delayed_message(user_id, 120*60, "dop1_text", "✅ Подобрать подходящий вуз", "https://t.me/EGE_BOOST100", username)
-        send_delayed_message(user_id, 3600*12, "dop2_text", "✅ Найти своего учителя", "https://t.me/EGE_BOOST100", username)
-        send_delayed_message(user_id, 120*60, "case_text", "✅ Повторить успех", "https://t.me/EGE_BOOST100", username)
-        send_delayed_message(user_id, 300*60, "final", "✅ Зафиксировать условия", "https://t.me/EGE_BOOST100", username)
+        send_delayed_message(user_id, 1560*60, "dop2_text", "✅ Найти своего учителя", "https://t.me/EGE_BOOST100", username)
+        send_delayed_message(user_id, 1680*60, "case_text", "✅ Повторить успех", "https://t.me/EGE_BOOST100", username)
+        send_delayed_message(user_id, 1980*60, "final", "✅ Зафиксировать условия", "https://t.me/EGE_BOOST100", username)
     threading.Thread(target=task).start()
 
 def start_quiz_watchdog(user_id, username=None):
