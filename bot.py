@@ -117,7 +117,11 @@ def start_quiz_watchdog(user_id, username=None):
 @bot.message_handler(commands=['start'])
 def start(message):
     user_id = message.from_user.id
-    username = message.from_user.first_name or message.from_user.username or "Уважаемый пользователь"
+    username = (
+        f"@{message.from_user.username}"
+        if message.from_user.username
+        else message.from_user.first_name or "Без имени"
+    )
 
     utm = ''
     if message.text and len(message.text.split()) > 1:
