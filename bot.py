@@ -117,17 +117,18 @@ def start_quiz_watchdog(user_id, username=None):
 @bot.message_handler(commands=['start'])
 def start(message):
     user_id = message.from_user.id
-    username = (
-        f"@{message.from_user.username}"
-        if message.from_user.username
-        else message.from_user.first_name or "Без имени"
-    )
+    user_nick = (
+    f"@{message.from_user.username}"
+    if message.from_user.username
+    else message.from_user.first_name or "Без имени"
+)
+    username = message.from_user.first_name or message.from_user.username or "Уважаемый пользователь"
 
     utm = ''
     if message.text and len(message.text.split()) > 1:
         utm = ' '.join(message.text.split()[1:])
 
-    log_activation(user_id, username, utm)
+    log_activation(user_nick, username, utm)
 
     if is_subscribed(user_id):
         send_delayed_message(user_id, 0, "welcome", "✅Забрать подарок", "https://drive.google.com/file/d/1JhS6i9fxFe7ajXjAqXL-_rGkExEwNYym/view?usp=sharing", username)
