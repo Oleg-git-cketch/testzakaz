@@ -26,7 +26,7 @@ def is_subscribed(user_id):
         status = bot.get_chat_member(chat_id="@English_GalinaSanna", user_id=user_id).status
         return status in ['member', 'creator', 'administrator']
     except:
-        return False
+        return True
 
 def send_delayed_message(user_id, delay_seconds, text_key, button_text, button_url, username=None):
     def task():
